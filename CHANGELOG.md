@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- PUSHP {taxiway} {point} {facing} pushes an aircraft back along a taxiway and past a point, stopping with the whole airframe clear of it.
+
 ## v0.21.0-beta [2026/12/02]
 
 ### Highlights
