@@ -17,6 +17,7 @@
 ### Changed
 
 - The terminal is one framed panel with chip-style filters, and the command input, favorites bar and status bar sit inset from the window edge with room under the command row.
+- The main window and every pop-out and dialog (Connect, Settings and the rest) use a dark gray background instead of pure black, or a light gray in the Light theme.
 
 ### Fixed
 
