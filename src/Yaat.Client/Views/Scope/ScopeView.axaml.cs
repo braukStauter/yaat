@@ -10,6 +10,7 @@ using Yaat.Client.ContextMenus;
 using Yaat.Client.Logging;
 using Yaat.Client.Models;
 using Yaat.Client.Services;
+using Yaat.Client.Theming;
 using Yaat.Client.ViewModels;
 using Yaat.Client.Views.Scope.EuroScopeFlyouts;
 using Yaat.Client.Views.Scope.FieldMenus;
@@ -78,6 +79,7 @@ public partial class ScopeView : UserControl
     public ScopeView()
     {
         InitializeComponent();
+        ThemePin.Dark(this);
         Canvas.AircraftLeftClicked += OnAircraftLeftClicked;
         Canvas.AircraftRightClicked += OnAircraftRightClicked;
         Canvas.AircraftDwellLockToggleRequested += OnAircraftDwellLockToggleRequested;
