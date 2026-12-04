@@ -578,6 +578,9 @@ public partial class SettingsViewModel : ObservableObject
     private int _selectedRendererModeIndex;
 
     [ObservableProperty]
+    private int _selectedAppThemeIndex;
+
+    [ObservableProperty]
     private bool _autoExpandSuggestionOnEnter;
 
     [ObservableProperty]
@@ -864,6 +867,9 @@ public partial class SettingsViewModel : ObservableObject
     public static IReadOnlyList<string> AutoDeleteOptions { get; } = ["Use Scenario Setting", "Never", "On Landing", "On Parking"];
     public static IReadOnlyList<string> SignatureHelpPlacementOptions { get; } = ["Above", "Below"];
 
+    // Order must match the AppThemeMode enum (Dark, Light, System) — SelectedAppThemeIndex maps directly to the enum value.
+    public static IReadOnlyList<string> AppThemeOptions { get; } = ["Dark", "Light", "Match Windows"];
+
     // Order must match the RendererMode enum (Auto, Metal, OpenGl, Software) — SelectedRendererModeIndex
     // maps directly to the enum value. Only shown on macOS (IsMacOs), where the choice has an effect.
     public static IReadOnlyList<string> RendererModeOptions { get; } = ["Automatic (recommended)", "Metal", "OpenGL", "Software"];
@@ -1126,6 +1132,7 @@ public partial class SettingsViewModel : ObservableObject
         _groundYaatLayoutBrightness = _preferences.GroundYaatLayoutBrightness;
         _selectedSignatureHelpPlacementIndex = _preferences.SignatureHelpPlacement == "Below" ? 1 : 0;
         _selectedRendererModeIndex = (int)_preferences.RendererMode;
+        _selectedAppThemeIndex = (int)_preferences.AppTheme;
         _autoExpandSuggestionOnEnter = _preferences.AutoExpandSuggestionOnEnter;
         _dataGridFontSize = _preferences.DataGridFontSize;
         _radarDatablockFontSize = _preferences.RadarDatablockFontSize;
@@ -1444,6 +1451,7 @@ public partial class SettingsViewModel : ObservableObject
         );
         _preferences.SetSignatureHelpPlacement(SelectedSignatureHelpPlacementIndex == 1 ? "Below" : "Above");
         _preferences.SetRendererMode((RendererMode)SelectedRendererModeIndex);
+        _preferences.SetAppTheme((AppThemeMode)SelectedAppThemeIndex);
         _preferences.SetAutoExpandSuggestionOnEnter(AutoExpandSuggestionOnEnter);
         _preferences.SetFontSizes(
             new FontSizePrefs(
@@ -2264,6 +2272,7 @@ public partial class SettingsViewModel : ObservableObject
         StripsZoomPercent = defaults.StripsZoomPercent;
         TdlsZoomPercent = defaults.TdlsZoomPercent;
         SelectedRendererModeIndex = (int)defaults.RendererMode;
+        SelectedAppThemeIndex = (int)defaults.AppTheme;
     }
 
     private void ResetScenarioDefaults(UserPreferences defaults)
@@ -2538,6 +2547,8 @@ public partial class SettingsViewModel : ObservableObject
     partial void OnTerminalFontSizeChanged(int value) => VisualSettingsChanged?.Invoke();
 
     partial void OnInterfaceFontSizeChanged(int value) => VisualSettingsChanged?.Invoke();
+
+    partial void OnSelectedAppThemeIndexChanged(int value) => VisualSettingsChanged?.Invoke();
 
     partial void OnStripsZoomPercentChanged(int value) => VisualSettingsChanged?.Invoke();
 
