@@ -10,6 +10,13 @@
 - The Radar View's Ctrl+hover label lists the sector slices over the point with their facility, highlighting the hovered aircraft's slice.
 - On STARS, End starts a MIN entry; on Mixed, the STARS function keys and End work unless an ERAM-owned track is selected.
 - On ERAM, F1-F9, Shift+F1 and Shift+F8 start their CRC entries (QF, QP, QT, QX, QZ, QU, QL, QQ, QB, DM, QR).
+- Settings › Appearance › Theme picks Dark (the default), Light or Match Windows, and switches YAAT live; the Radar, Ground view and maps stay dark.
+- The aircraft right-click menu has a shaded header, upper-case QUICK COMMANDS and COMMANDS titles and one set of text sizes that follows the Interface font size.
+- The terminal follows the theme, keeping any channel colors you changed; vTDLS follows the theme, and its Facility Menu Dark Mode toggle is no longer saved.
+
+### Changed
+
+- The terminal is one framed panel with chip-style filters, and the command input, favorites bar and status bar sit inset from the window edge with room under the command row.
 
 ### Fixed
 
